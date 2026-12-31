@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bệnh viện Phổi Bắc Ninh số 1</title>
-  <meta name="description" content="Video giới thiệu Bệnh viện Phổi Bắc Ninh số 1 — Kết nối nhanh tới Hệ thống IT Helpdesk và Fanpage Facebook chính thức.">
+  <meta name="description" content="Video giới thiệu Bệnh viện Phổi Bắc Ninh số 1 — Kết nối nhanh tới Hệ thống IT Helpdesk, Zalo OA và Fanpage Facebook chính thức.">
   <meta property="og:title" content="Bệnh viện Phổi Bắc Ninh số 1">
-  <meta property="og:description" content="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Kết nối Hệ thống IT Helpdesk & Fanpage Facebook chính thức.">
+  <meta property="og:description" content="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Kết nối Hệ thống IT Helpdesk, Zalo OA & Fanpage Facebook chính thức.">
   <meta property="og:image" content="https://bvphoibn1.com/logo.png">
   <meta property="og:url" content="https://bvphoibn1.com/">
   <meta property="og:type" content="website">
@@ -21,6 +21,8 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #14b8a6;
+      --accent-zalo: #0068ff;
+      --accent-zalo-dark: #0054d1;
       --accent-fb: #1877f2;
       --accent-fb-dark: #1464cc;
       --bg: #0b1620;
@@ -168,6 +170,18 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
+    .btn-zalo {
+      background: var(--accent-zalo);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 104, 255, 0.35);
+    }
+
+    .btn-zalo:hover {
+      background: var(--accent-zalo-dark);
+      box-shadow: 0 6px 18px rgba(0, 104, 255, 0.45);
+    }
+
     .btn-facebook {
       background: var(--accent-fb);
       color: #ffffff;
@@ -282,7 +296,7 @@
     /* Quick Links Grid */
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -305,6 +319,10 @@
       border-color: rgba(94, 234, 212, 0.45);
     }
 
+    .quick-card.zalo:hover {
+      border-color: rgba(0, 132, 255, 0.65);
+    }
+
     .quick-card.fb:hover {
       border-color: rgba(59, 130, 246, 0.6);
     }
@@ -321,6 +339,11 @@
 
     .quick-icon.helpdesk {
       background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff;
+    }
+
+    .quick-icon.zalo {
+      background: linear-gradient(135deg, #0068ff, #0091ff);
       color: #fff;
     }
 
@@ -369,6 +392,13 @@
     }
 
     /* Responsive */
+    @media (max-width: 960px) {
+      .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
     @media (max-width: 768px) {
       .header-inner {
         padding: 10px 14px;
@@ -443,6 +473,15 @@
           <span>IT Helpdesk</span>
         </a>
 
+        <a class="btn btn-zalo" href="https://zalo.me/1655536893247315787" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C6.48 2.5 2 6.46 2 11.35c0 2.74 1.41 5.19 3.63 6.81-.16 1.28-.66 2.54-1.31 3.34-.14.17-.02.43.2.41 1.78-.16 3.56-.83 4.8-1.54.85.21 1.75.33 2.68.33 5.52 0 10-3.96 10-8.85S17.52 2.5 12 2.5Z" fill="currentColor" opacity="0.22"/>
+            <path d="M12 3C6.8 3 2.6 6.72 2.6 11.3c0 2.53 1.28 4.8 3.31 6.32-.12 1.15-.52 2.27-1.08 3.05 1.54-.17 3.08-.77 4.2-1.43.93.24 1.93.36 2.97.36 5.2 0 9.4-3.72 9.4-8.3S17.2 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8.5 8.9h7l-7 5.2h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Zalo OA</span>
+        </a>
+
         <a class="btn btn-facebook" href="https://www.facebook.com/benhvienphoibacninhso1" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"></path>
@@ -496,6 +535,20 @@
         <div class="quick-body">
           <div class="quick-title">Hệ thống IT Helpdesk (cntt.bvphoibn1.com)</div>
           <div class="quick-desc">Gửi phiếu hỗ trợ sự cố CNTT (HIS/EMR, LIS, PACS, mạng, máy tính) và tra cứu tiến độ xử lý.</div>
+        </div>
+        <span class="quick-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="quick-card zalo" href="https://zalo.me/1655536893247315787" target="_blank" rel="noopener noreferrer">
+        <div class="quick-icon zalo">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C6.8 3 2.6 6.72 2.6 11.3c0 2.53 1.28 4.8 3.31 6.32-.12 1.15-.52 2.27-1.08 3.05 1.54-.17 3.08-.77 4.2-1.43.93.24 1.93.36 2.97.36 5.2 0 9.4-3.72 9.4-8.3S17.2 3 12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M8.5 8.9h7l-7 5.2h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="quick-body">
+          <div class="quick-title">Zalo OA Bệnh viện</div>
+          <div class="quick-desc">Quan tâm Zalo Official Account chính thức để nhận thông báo, hướng dẫn và hỗ trợ nhanh.</div>
         </div>
         <span class="quick-arrow" aria-hidden="true">→</span>
       </a>
