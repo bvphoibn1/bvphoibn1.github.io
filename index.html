@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Bệnh viện Phổi Bắc Ninh số 1</title>
-  <meta name="description" content="Video giới thiệu Bệnh viện Phổi Bắc Ninh số 1 — Kết nối nhanh tới Hệ thống IT Helpdesk, Zalo OA và Fanpage Facebook chính thức.">
+  <meta name="description" content="Video giới thiệu Bệnh viện Phổi Bắc Ninh số 1 — Kết nối nhanh tới Website chính thức, Hệ thống IT Helpdesk, Zalo OA, Fanpage Facebook và Bản đồ Google Maps.">
   <meta property="og:title" content="Bệnh viện Phổi Bắc Ninh số 1">
-  <meta property="og:description" content="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Kết nối Hệ thống IT Helpdesk, Zalo OA & Fanpage Facebook chính thức.">
+  <meta property="og:description" content="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Kết nối Website chính thức, IT Helpdesk, Zalo OA, Facebook & Bản đồ Google Maps.">
   <meta property="og:image" content="https://bvphoibn1.com/logo.png">
   <meta property="og:url" content="https://bvphoibn1.com/">
   <meta property="og:type" content="website">
@@ -160,6 +160,18 @@
 
     .btn:active {
       transform: translateY(0);
+    }
+
+    .btn-website {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.32);
+    }
+
+    .btn-website:hover {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.42);
     }
 
     .btn-helpdesk {
@@ -442,7 +454,7 @@
     /* Quick Links Grid */
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -465,6 +477,10 @@
       border-color: rgba(94, 234, 212, 0.45);
     }
 
+    .quick-card.website:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
     .quick-card.zalo:hover {
       border-color: rgba(0, 132, 255, 0.65);
     }
@@ -481,6 +497,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .quick-icon.website {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
     }
 
     .quick-icon.helpdesk {
@@ -635,14 +656,12 @@
     }
 
     /* Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 768px) {
       .quick-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
-    }
 
-    @media (max-width: 768px) {
       .header-inner {
         padding: 10px 14px;
         gap: 10px;
@@ -663,12 +682,13 @@
 
       .header-actions {
         width: 100%;
+        gap: 8px;
       }
 
       .header-actions .btn {
-        flex: 1;
-        padding: 9px 12px;
-        font-size: 13px;
+        flex: 1 1 calc(50% - 8px);
+        padding: 9px 10px;
+        font-size: 12.5px;
       }
 
       .main {
@@ -740,6 +760,15 @@
       </a>
 
       <nav class="header-actions" aria-label="Liên kết nhanh">
+        <a class="btn btn-website" href="https://bvphoibacninhso1.com" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Website chính thức</span>
+        </a>
+
         <a class="btn btn-helpdesk" href="https://cntt.bvphoibn1.com/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -842,6 +871,21 @@
     </section>
 
     <section class="quick-grid" aria-label="Kênh kết nối nhanh">
+      <a class="quick-card website" href="https://bvphoibacninhso1.com" target="_blank" rel="noopener noreferrer">
+        <div class="quick-icon website">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="quick-body">
+          <div class="quick-title">Website chính thức (bvphoibacninhso1.com)</div>
+          <div class="quick-desc">Cổng thông tin điện tử Bệnh viện Phổi Bắc Ninh số 1: tin tức, hướng dẫn khám chữa bệnh và thông báo.</div>
+        </div>
+        <span class="quick-arrow" aria-hidden="true">→</span>
+      </a>
+
       <a class="quick-card" href="https://cntt.bvphoibn1.com/" target="_blank" rel="noopener noreferrer">
         <div class="quick-icon helpdesk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
