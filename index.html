@@ -25,6 +25,8 @@
       --accent-zalo-dark: #0054d1;
       --accent-fb: #1877f2;
       --accent-fb-dark: #1464cc;
+      --accent-map: #ea4335;
+      --accent-map-dark: #c5372b;
       --bg: #0b1620;
       --bg-surface: #112230;
       --bg-card: rgba(255, 255, 255, 0.05);
@@ -43,6 +45,7 @@
 
     html, body {
       min-height: 100%;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -192,6 +195,18 @@
     .btn-facebook:hover {
       background: var(--accent-fb-dark);
       box-shadow: 0 6px 18px rgba(24, 119, 242, 0.45);
+    }
+
+    .btn-map {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-map:hover {
+      background: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     /* Main Content */
@@ -513,6 +528,103 @@
       flex-shrink: 0;
     }
 
+    /* Map & Address Section */
+    .map-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      scroll-margin-top: 88px;
+    }
+
+    .map-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.85));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .map-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .map-pin {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ea4335, #f97316);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .map-pin svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .map-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .map-address {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .map-phone {
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .map-phone:hover {
+      text-decoration: underline;
+    }
+
+    .btn-directions {
+      background: linear-gradient(135deg, #ea4335, #dc2626);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(234, 67, 53, 0.35);
+    }
+
+    .btn-directions:hover {
+      background: linear-gradient(135deg, #d33426, #b91c1c);
+    }
+
+    .map-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #0f172a;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* Footer */
     .site-footer {
       text-align: center;
@@ -584,6 +696,18 @@
       .quick-card {
         padding: 14px 16px;
       }
+
+      .map-header {
+        padding: 14px;
+      }
+
+      .map-header .btn-directions {
+        width: 100%;
+      }
+
+      .map-frame-wrap {
+        height: 280px;
+      }
     }
 
     /* Auto-expand video when user rotates phone horizontally */
@@ -639,6 +763,14 @@
             <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"></path>
           </svg>
           <span>Trang Facebook</span>
+        </a>
+
+        <a class="btn btn-map" href="#ban-do">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Bản đồ</span>
         </a>
       </nav>
     </div>
@@ -752,10 +884,45 @@
         <span class="quick-arrow" aria-hidden="true">→</span>
       </a>
     </section>
+    <section class="map-section" id="ban-do" aria-label="Địa chỉ và bản đồ Google Maps">
+      <div class="map-header">
+        <div class="map-info">
+          <div class="map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h2 class="map-title">Địa chỉ Bệnh viện Phổi Bắc Ninh số 1</h2>
+            <p class="map-address">
+              Phường Đa Mai, tỉnh Bắc Ninh &nbsp;•&nbsp; ĐT: <a class="map-phone" href="tel:02043854663">0204.3854.663</a>
+            </p>
+          </div>
+        </div>
+
+        <a class="btn btn-directions" href="https://www.google.com/maps/dir/?api=1&destination=21.305586186415045,106.16611234931631" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span>Chỉ đường Google Maps</span>
+        </a>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6251.455041991575!2d106.16611234931631!3d21.305586186415045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x5255d15fed5c421c!2zVmnhu4duIHBo4buVaSBC4bqvYyBHaWFuZw!5e0!3m2!1svi!2s!4v1608994295449!5m2!1svi!2s"
+          title="Bản đồ Google Maps — Bệnh viện Phổi Bắc Ninh số 1"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    © Bệnh viện Phổi Bắc Ninh số 1
+    © Bệnh viện Phổi Bắc Ninh số 1 — Phường Đa Mai, tỉnh Bắc Ninh • Điện thoại: 0204.3854.663
   </footer>
 
   <script>
