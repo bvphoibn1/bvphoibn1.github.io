@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bệnh viện Phổi Bắc Ninh số 1</title>
+  <meta name="description" content="Video giới thiệu Bệnh viện Phổi Bắc Ninh số 1 — Kết nối nhanh tới Hệ thống IT Helpdesk và Fanpage Facebook chính thức.">
+  <meta property="og:title" content="Bệnh viện Phổi Bắc Ninh số 1">
+  <meta property="og:description" content="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Kết nối Hệ thống IT Helpdesk & Fanpage Facebook chính thức.">
+  <meta property="og:image" content="https://bvphoibn1.com/logo.png">
+  <meta property="og:url" content="https://bvphoibn1.com/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #14b8a6;
+      --accent-fb: #1877f2;
+      --accent-fb-dark: #1464cc;
+      --bg: #0b1620;
+      --bg-surface: #112230;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(20, 184, 166, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(14, 116, 144, 0.2), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header / Title bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.96) 0%, rgba(13, 148, 136, 0.96) 55%, rgba(14, 116, 144, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(240, 253, 250, 0.88);
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-helpdesk {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-helpdesk:hover {
+      background: #f0fdfa;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-facebook {
+      background: var(--accent-fb);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+    }
+
+    .btn-facebook:hover {
+      background: var(--accent-fb-dark);
+      box-shadow: 0 6px 18px rgba(24, 119, 242, 0.45);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Video Theater */
+    .video-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 72vh;
+      background: #020617;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-meta {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.85));
+      border-top: 1px solid var(--border);
+    }
+
+    .video-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .video-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .video-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-drive-open {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    .btn-drive-open:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* Quick Links Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .quick-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(94, 234, 212, 0.45);
+    }
+
+    .quick-card.fb:hover {
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .quick-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-icon.helpdesk {
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff;
+    }
+
+    .quick-icon.fb {
+      background: linear-gradient(135deg, #1877f2, #3b82f6);
+      color: #fff;
+    }
+
+    .quick-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .quick-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quick-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .quick-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .quick-arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 16px 20px 24px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .brand-sub {
+        font-size: 11.5px;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions .btn {
+        flex: 1;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .main {
+        padding: 16px 12px 26px;
+        gap: 16px;
+      }
+
+      .video-meta {
+        padding: 14px;
+      }
+
+      .video-title {
+        font-size: 15px;
+      }
+
+      .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .quick-card {
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="./logo.png" alt="Logo Bệnh viện Phổi Bắc Ninh số 1">
+        <div class="brand-text">
+          <span class="brand-title">Bệnh viện Phổi Bắc Ninh số 1</span>
+          <span class="brand-sub">Cổng thông tin &amp; Video giới thiệu đơn vị</span>
+        </div>
+      </a>
+
+      <nav class="header-actions" aria-label="Liên kết nhanh">
+        <a class="btn btn-helpdesk" href="https://cntt.bvphoibn1.com/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span>IT Helpdesk</span>
+        </a>
+
+        <a class="btn btn-facebook" href="https://www.facebook.com/benhvienphoibacninhso1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"></path>
+          </svg>
+          <span>Trang Facebook</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="video-section" aria-label="Video giới thiệu Bệnh viện">
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://drive.google.com/file/d/19KudvYyM3mILTvkhf3EHrbL-_TMhahY0/preview"
+          title="Lễ Kỷ niệm 60 năm Xây dựng và Phát triển — Bệnh viện Phổi Bắc Ninh số 1"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allowfullscreen
+          loading="eager"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div class="video-meta">
+        <div class="video-info">
+          <span class="video-badge">Video giới thiệu đơn vị</span>
+          <h1 class="video-title">Lễ Kỷ niệm 60 năm Xây dựng và Phát triển (31/08/1964 – 31/08/2024)</h1>
+          <p class="video-hint">Bấm nút phát (▶) trên khung video để xem toàn màn hình với âm thanh chuẩn HD.</p>
+        </div>
+
+        <a class="btn btn-drive-open" href="https://drive.google.com/file/d/19KudvYyM3mILTvkhf3EHrbL-_TMhahY0/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Mở trên Google Drive</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="Kênh kết nối nhanh">
+      <a class="quick-card" href="https://cntt.bvphoibn1.com/" target="_blank" rel="noopener noreferrer">
+        <div class="quick-icon helpdesk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="quick-body">
+          <div class="quick-title">Hệ thống IT Helpdesk (cntt.bvphoibn1.com)</div>
+          <div class="quick-desc">Gửi phiếu hỗ trợ sự cố CNTT (HIS/EMR, LIS, PACS, mạng, máy tính) và tra cứu tiến độ xử lý.</div>
+        </div>
+        <span class="quick-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="quick-card fb" href="https://www.facebook.com/benhvienphoibacninhso1" target="_blank" rel="noopener noreferrer">
+        <div class="quick-icon fb">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"></path>
+          </svg>
+        </div>
+        <div class="quick-body">
+          <div class="quick-title">Fanpage Facebook Chính thức</div>
+          <div class="quick-desc">Theo dõi tin tức, hoạt động chuyên môn và thông báo mới nhất của Bệnh viện Phổi Bắc Ninh số 1.</div>
+        </div>
+        <span class="quick-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © Bệnh viện Phổi Bắc Ninh số 1
+  </footer>
+</body>
+</html>
